@@ -134,7 +134,7 @@ Made something with it? Show us on [Discord](https://discord.gg/ac5qF36T2H) or [
 
 ## Plays well with
 
-`@livliv-dev/player/import` reads layered `.psd` files, `.k2d` bundles, and layered character folders from open-source tools including [LangCore Live2D Studio](https://github.com/Misakago/langcore-live2d-studio), [KomaRig](https://github.com/haskaomni/koma-rig), [nano-banana-3-live2d-rig](https://github.com/fanhhh1103/nano-banana-3-live2d-rig) and [LobeHub Live2D Studio](https://github.com/lobehub/lobe-live2d-studio), all parsed client-side. Bring your own artwork and follow each project's licence.
+`@livliv-dev/player/import` reads layered `.psd` files, `.k2d` bundles, and layered character folders from open-source tools including [LangCore Live2D Studio](https://github.com/Misakago/langcore-live2d-studio), [live2d-forge](https://github.com/pengx17/live2d-forge), [Live2D-Parts-Splitter](https://github.com/sayaka-aiart/Live2D-Parts-Splitter), [daisy-live2d-studio](https://github.com/mycyg/daisy-live2d-studio), [KomaRig](https://github.com/haskaomni/koma-rig), [nano-banana-3-live2d-rig](https://github.com/fanhhh1103/nano-banana-3-live2d-rig), [Lobe Live2D Editor](https://github.com/lobehub/lobe-live2d-editor), [nano-live2d-studio](https://github.com/Return7-T/nano-live2d-studio), [Live2D-like](https://github.com/kumi0708/Live2D-like), and [nanobanana3-live2d-playground](https://github.com/VITASID57/nanobanana3-live2d-playground), all parsed client-side. Bring your own artwork and follow each project's licence.
 
 <details>
 <summary><b>The fine print</b>: character licence, AI, Live2D, embedding, developing</summary>

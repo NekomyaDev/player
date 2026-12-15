@@ -121,7 +121,7 @@ Chúng tôi đang mở mã nguồn cho bộ công cụ tạo nhân vật bằng 
 
 ## Tương thích hệ sinh thái
 
-`@livliv-dev/player/import` đọc trực tiếp file `.psd` phân lớp, gói `.k2d` và thư mục nhân vật từ các công cụ mã nguồn mở như [LangCore Live2D Studio](https://github.com/Misakago/langcore-live2d-studio), [KomaRig](https://github.com/haskaomni/koma-rig), [nano-banana-3-live2d-rig](https://github.com/fanhhh1103/nano-banana-3-live2d-rig) và [LobeHub Live2D Studio](https://github.com/lobehub/lobe-live2d-studio) — tất cả đều phân tích hoàn toàn trên trình duyệt; hãy dùng tác phẩm của riêng bạn và tuân thủ giấy phép của từng dự án.
+`@livliv-dev/player/import` đọc trực tiếp file `.psd` phân lớp, gói `.k2d` và thư mục nhân vật từ các công cụ mã nguồn mở như [LangCore Live2D Studio](https://github.com/Misakago/langcore-live2d-studio), [live2d-forge](https://github.com/pengx17/live2d-forge), [Live2D-Parts-Splitter](https://github.com/sayaka-aiart/Live2D-Parts-Splitter), [daisy-live2d-studio](https://github.com/mycyg/daisy-live2d-studio), [KomaRig](https://github.com/haskaomni/koma-rig), [nano-banana-3-live2d-rig](https://github.com/fanhhh1103/nano-banana-3-live2d-rig), [Lobe Live2D Editor](https://github.com/lobehub/lobe-live2d-editor), [nano-live2d-studio](https://github.com/Return7-T/nano-live2d-studio), [Live2D-like](https://github.com/kumi0708/Live2D-like) và [nanobanana3-live2d-playground](https://github.com/VITASID57/nanobanana3-live2d-playground) — tất cả đều phân tích hoàn toàn trên trình duyệt; hãy dùng tác phẩm của riêng bạn và tuân thủ giấy phép của từng dự án.
 
 <details>
 <summary><b>Điều khoản nhỏ</b>: giấy phép nhân vật, AI, Live2D, nhúng, phát triển</summary>
