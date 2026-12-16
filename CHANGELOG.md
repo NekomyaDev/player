@@ -122,7 +122,7 @@ none of format 4.3's additions plays exactly as with 0.6.2: on 33 models, 40 fra
   wronged, smug, sleepy, smitten: adaptations under her CC BY-NC-SA 4.0); what it had is as it was.
 - **`expressions[].hotkey`**: a LivLiv model's suggested key for each expression (format 4's `hotkey`, "1" to "9"), on
   `player.expressions`, only where the model names one; an entry without one is exactly as before. The player has no
-  hotkeys of its own: to stream with them, see [VTuber Stage](https://github.com/livliv-dev/vtuber-stage).
+  hotkeys of its own: to stream with them, see [VTuber Stage](https://github.com/livliv-dev/stage).
 - **Lip sync from the text** (Chinese for now): `speech.say(clip, { text })` lays the line's syllables onto its sound.
   The mouth makes each syllable's vowel: round for o and u; i and e spread the lips only briefly in the middle of the
   vowel (40-80 ms) and not twice in a row, the mouth half open around it. The lips shut for 70 ms before b, p, m and f.

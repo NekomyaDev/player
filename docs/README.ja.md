@@ -117,7 +117,7 @@ URL でそのまま読み込めます：`https://livliv-dev.github.io/player/cha
 
 誰もが、思い描いたキャラクターをかたちにできるように。それが私たちの願いです。
 
-AI を使ったキャラクター制作のツール群、[プレイヤーとその再生プロトコル](https://github.com/livliv-dev/player)、そして[キャラクターをお披露目できる舞台](https://github.com/livliv-dev/vtuber-stage)をオープンソース化しています。何か作ったら、[Discord](https://discord.gg/ac5qF36T2H) や [X](https://x.com/livliv_ai) で見せてください。
+AI を使ったキャラクター制作のツール群、[プレイヤーとその再生プロトコル](https://github.com/livliv-dev/player)、そして[キャラクターをお披露目できる舞台](https://github.com/livliv-dev/stage)をオープンソース化しています。何か作ったら、[Discord](https://discord.gg/ac5qF36T2H) や [X](https://x.com/livliv_ai) で見せてください。
 
 ## 互換ツール
 

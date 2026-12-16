@@ -117,7 +117,7 @@ Muốn nhân vật của riêng mình? Mang theo một file PSD nhiều lớp, �
 
 Chúng tôi mong ai cũng có thể tạo nên nhân vật từ trí tưởng tượng của chính mình.
 
-Chúng tôi đang mở mã nguồn cho bộ công cụ tạo nhân vật bằng AI, [trình phát và giao thức phát đi kèm](https://github.com/livliv-dev/player), cùng [một sân khấu để những nhân vật ấy ra mắt khán giả](https://github.com/livliv-dev/vtuber-stage). Làm được gì hay ho? Khoe với chúng tôi trên [Discord](https://discord.gg/ac5qF36T2H) hoặc [X](https://x.com/livliv_ai) nhé.
+Chúng tôi đang mở mã nguồn cho bộ công cụ tạo nhân vật bằng AI, [trình phát và giao thức phát đi kèm](https://github.com/livliv-dev/player), cùng [một sân khấu để những nhân vật ấy ra mắt khán giả](https://github.com/livliv-dev/stage). Làm được gì hay ho? Khoe với chúng tôi trên [Discord](https://discord.gg/ac5qF36T2H) hoặc [X](https://x.com/livliv_ai) nhé.
 
 ## Tương thích hệ sinh thái
 

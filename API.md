@@ -431,7 +431,7 @@ has no switch to hide it. A package without it is exported from a paid plan.
 ## Streaming
 
 The player has no hotkeys of its own. To stream a character, with hotkeys and an OBS output, use
-[VTuber Stage](https://github.com/livliv-dev/vtuber-stage), which is built on this player. A page that wants keys of
+[LivLiv Stage](https://github.com/livliv-dev/stage), which is built on this player. A page that wants keys of
 its own can pair `expressions[].hotkey` with `setExpression()`.
 
 ## Lip sync: `@livliv-dev/player/voice`
