@@ -549,7 +549,8 @@ export abstract class PlayerBase<Info extends { expressions: { id: string }[] }>
     return true
   }
 
-  /** Plays a short move over whatever drives the character: nod, shake, tilt, hop, shy */
+  /** Plays a short move over whatever drives the character: one of ActionId (nod, shake, tilt, hop, shy and the keyed
+   *  moves, API.md); a name no move has does nothing */
   act(action: ActionId, strength = 1) {
     if ((action as string) === 'away') throw new TypeError("LivLiv: act('away') is setAway(true) now")
     this.actions.play(action, strength)

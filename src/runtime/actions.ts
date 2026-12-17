@@ -174,7 +174,8 @@ export const KEYED: Record<KeyedId, Keyed> = {
     angleY: [[0, 0], [0.07, -9], [0.3, -7], [0.72, 2], [0.95, 0]], angleZ: [[0, 0], [0.08, 9], [0.35, 7], [0.9, 0]],
     bodyZ: [[0, 0], [0.1, 2.5], [0.38, 1.8], [0.92, 0]], y: [[0, 0], [0.08, -0.022], [0.34, -0.014], [0.8, 0]] } },
 }
-const isKeyed = (id: string): id is KeyedId => id in KEYED
+// own keys only: `in` would take 'toString', 'constructor' and the rest every object has for keyed moves
+const isKeyed = (id: string): id is KeyedId => Object.prototype.hasOwnProperty.call(KEYED, id)
 const MIRRORED = new Set(['angleX', 'angleZ', 'bodyX', 'bodyZ', 'eyeBallX'])
 const clamp1 = (v: number) => Math.max(-1, Math.min(1, v))
 
@@ -251,6 +252,7 @@ export class ActionPlayer {
 
   play(id: ActionId, strength = 1) {
     if (id === 'away') { this.setAway(!this.away); return }
+    if (!isKeyed(id) && !Object.prototype.hasOwnProperty.call(DUR, id)) return  // a name no move has: nothing to play
     for (const p of this.playing) if (p.id === id && p.out < 0) p.out = 0  // pressed again: the running one fades out
     this.playing.push({ id, t: 0, out: -1, strength: Number.isFinite(strength) ? Math.max(0, Math.min(1, strength)) : 1,
       side: isKeyed(id) && Math.random() < 0.5 ? -1 : 1 })

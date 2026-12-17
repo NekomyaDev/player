@@ -74,6 +74,15 @@ describe('actions', () => {
     })
   }
 
+  it('a name no move has plays nothing, even one every object has (toString, constructor)', () => {
+    for (const id of ['toString', 'constructor', '__proto__', 'hasOwnProperty', 'nope']) {
+      const a = new ActionPlayer()
+      a.play(id as KeyedId)
+      assert.equal(a.busy, false, id)
+      for (let i = 0; i < 3; i++) assert.deepEqual({ ...a.update(1 / 60) }, {}, id)
+    }
+  })
+
   it('keyed moves stay within the idle moves\' reach: the head 16 degrees, the body 4, the gaze aside 0.78', () => {
     for (const id of keyedIds) for (const side of [-1, 1]) for (const { o } of run(id, 1, false, side)) {
       for (const k of ['angleX', 'angleY', 'angleZ'] as const) assert.ok(Math.abs(o[k] ?? 0) <= 16 + 1e-9, `${id} ${k} ${o[k]}`)
