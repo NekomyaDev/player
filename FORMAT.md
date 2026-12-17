@@ -7,9 +7,9 @@ that [livliv.ai](https://livliv.ai) exports and that LivLiv Player (`@livliv-dev
 - JSON Schema: [`schema/livliv-model-v4.json`](schema/livliv-model-v4.json) (`model.json`, the newest 4.x) and
   [`schema/livliv-keyforms-v1.json`](schema/livliv-keyforms-v1.json) (`keyforms.json`). Each 4.x from 4.2 on also has
   a copy of its own that stays as it is: [`livliv-model-v4.2.json`](schema/livliv-model-v4.2.json),
-  [`livliv-model-v4.3.json`](schema/livliv-model-v4.3.json).
+  [`livliv-model-v4.3.json`](schema/livliv-model-v4.3.json), [`livliv-model-v4.4.json`](schema/livliv-model-v4.4.json).
 - The format before this one: [FORMAT-v3.md](docs/FORMAT-v3.md). Players read it forever.
-- Status: 4.3.
+- Status: 4.4.
 
 The key words MUST, SHOULD and MAY are used as in RFC 2119.
 
@@ -131,6 +131,11 @@ Paths are relative to `model.json`, use `/`, and contain no `..`, scheme or driv
   does not know as a generic character.
 - `facing` (`front`, `three_quarter`, `side`, `back`) and `glasses`: how the face was drawn. The reference player
   only curves the closing eyelid along the drawn lash line on front-facing faces without glasses. Missing: unknown.
+- `eyelids` (4.4): how far the eyelids may be drawn. `open_shut`: the drawing has an open eye and a shut one only,
+  and a half-closed lid would uncover skin it does not have (a picture from a 3D render, say). A reader then draws
+  each eye wide open or shut, never between: the reference player draws it shut where its openness, after every
+  squint (a look, a smile), is below 0.3, so a blink still shows a few shut frames and a narrowed look stays open.
+  Missing or `any`: any openness, as before. A reader without it draws the lids half-closed as for any model.
 
 `tuning`: the owner's feel settings, each a number from 0 to 10. A missing one is 1, the usual motion, except the
 effects 4.3 adds (the last nine below): a missing one is 0, off, so a model that names none of them plays as before.
@@ -337,6 +342,8 @@ Changes:
   `brow_style` (§2). The effects in `tuning`, from `lash_bounce` to `eye_shine` (§5), off unless named. LivLiv Player
   reads them from 0.7; earlier readers ignore them and draw the same picture: the parts still, the layers of a slot
   that is on hidden (`x_toggle`), no effects. Only `toggles` is a feature in `requires`, and only where a model lists it.
+- **4.4**: optional `profile.eyelids` (§5), `open_shut` for a drawing whose eyes are open or shut and nothing between.
+  LivLiv Player reads it from 0.7.3; earlier readers ignore it and draw a half-closed lid as on any model.
 
 ## Appendix A: standard expression ids (4.0)
 
