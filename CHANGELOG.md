@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.4
+
+A smile held part of the way on a LivLiv model shows one pair of eyes. Every other frame is as in 0.7.3, to the pixel.
+Nothing to change when updating from 0.7.3.
+
+### Fixed
+
+- **Two pairs of eyes in a held smile** (LivLiv models): between `smile` 0.3 and 0.7 the smile's patch, with its own
+  closed eyes, faded in over the open eyes, and both showed at once. A video, a still or a chat reply that held a smile
+  there showed it plainly; every switch showed it for a moment. Around each eye the patch's eyes now switch instead of
+  fading: in once the smile shown passes 0.52, out once it drops to 0.48, each time in a 60 ms fade. The rest of the
+  patch (the mouth, the cheeks) fades as before. Where the patch is hidden or whole the switch has no say, so a smile
+  of 0 or 1, every other expression, blinks and the gaze draw as in 0.7.3, to the pixel (39 models, 11 of them full
+  body, every pose of the release check, with the effects off and on).
+
 ## 0.7.3
 
 Twenty-six more moves for `act()`, so a chat reply can pick among a few by its emotion instead of playing the same one

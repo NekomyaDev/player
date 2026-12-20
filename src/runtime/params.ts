@@ -28,6 +28,28 @@ export const smooth = (a: number, b: number, x: number) => {
 /** how opaque a 2D expression patch is drawn at its weight: hidden up to 0.3, whole from 0.7 */
 export const patchAlpha = (w: number) => smooth(0.3, 0.7, w)
 
+/** The smile patch's own eyes (a smile's closed eyes, drawn over the open ones) do not fade with the rest of the patch:
+ *  half of each showed two pairs of eyes at any smile held between 0.3 and 0.7. Around each eye they switch instead,
+ *  in `fade` s, once the smile shown passes `on` (and back once it drops to `off`): a held smile shows one pair or the
+ *  other, and the face around them fades as before. Where the patch is hidden or whole they are too (patchAlpha 0, 1).
+ *  `margin`: how much larger than the eye's layers the switched zone is (of their size); `soft`: where its edge has
+ *  faded out (1: the zone's edge, 1.3: 30% further out)
+ *  @internal */
+export const SMILE_EYES = { on: 0.52, off: 0.48, fade: 0.06, margin: 0.08, soft: 1.3 } as const
+
+/** the smile eyes' switch, a frame on: how far they are in (0..1) and whether they are going in, at the smile shown `w`
+ *  @internal */
+export function stepSmileEyes(e: number, on: boolean, w: number, dt: number): [number, boolean] {
+  const now = w >= SMILE_EYES.on ? true : w <= SMILE_EYES.off ? false : on
+  const k = Math.max(0, dt) / SMILE_EYES.fade
+  return [now ? Math.min(1, e + k) : Math.max(0, e - k), now]
+}
+
+/** how opaque the smile patch's eyes are drawn: the switch (stepSmileEyes) eased, held to the rest of the patch where
+ *  that is hidden or whole (`a`: patchAlpha), so a smile of 0 or 1 draws as it always has
+ *  @internal */
+export const smileEyesAlpha = (e: number, a: number) => (a >= 1 ? 1 : a <= 0 ? 0 : smooth(0, 1, e))
+
 /** the open eye's opacity (its patch, iris and highlights) at eye-open `open`. With the blink hand-over
  *  (Puppet.blinkHandover) it is drawn whole until it is squashed to a thin slit and goes between 0.06 and 0.03; without,
  *  it fades from 0.2 to 0.02 while the closed eye comes in under it, and the two half there showed the iris as a

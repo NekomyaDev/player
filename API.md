@@ -174,7 +174,7 @@ top; it never writes them back, so a value you set stays until you change it.
 | `browLY`, `browRY` | -1..1 | brows down / up |
 | `mouthOpen` | 0..1 | mouth (closed, half, open frames) |
 | `vowel` | -1..1 | mouth shape while open: round (o, u) at -1, wide (i, e) at +1, where the model has those frames |
-| `smile` | 0..1 | the smile expression |
+| `smile` | 0..1 | the smile expression. On a LivLiv model its own eyes switch in near 0.5 (a short fade) instead of fading in with the rest of it, so a smile held part of the way shows one pair of eyes |
 | `bodyX`, `bodyZ` | -10..10 | body turn and lean |
 | `breath` | 0..1 | breathing |
 
