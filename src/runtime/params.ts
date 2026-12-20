@@ -28,10 +28,12 @@ export const smooth = (a: number, b: number, x: number) => {
 /** how opaque a 2D expression patch is drawn at its weight: hidden up to 0.3, whole from 0.7 */
 export const patchAlpha = (w: number) => smooth(0.3, 0.7, w)
 
-/** The smile patch's own eyes (a smile's closed eyes, drawn over the open ones) do not fade with the rest of the patch:
- *  half of each showed two pairs of eyes at any smile held between 0.3 and 0.7. Around each eye they switch instead,
- *  in `fade` s, once the smile shown passes `on` (and back once it drops to `off`): a held smile shows one pair or the
- *  other, and the face around them fades as before. Where the patch is hidden or whole they are too (patchAlpha 0, 1).
+/** The smile patch's own eyes (a smile's closed eyes, drawn over the open ones) do not fade with the rest of the patch
+ *  where a smile stays between hidden and whole: half of each showed two pairs of eyes at any smile held between 0.3
+ *  and 0.7. Around each eye they switch instead, in `fade` s, once the smile shown passes `on` (and back once it drops
+ *  to `off`): a held smile shows one pair or the other, and the face around them fades as before. A smile on its way to
+ *  hidden or whole (a switch of faces, a smile let go) takes its eyes along with the rest of it, as before 0.7.4, so
+ *  they keep pace with the mouth (smileEyesShown). Where the patch is hidden or whole they are too (patchAlpha 0, 1).
  *  `margin`: how much larger than the eye's layers the switched zone is (of their size); `soft`: where its edge has
  *  faded out (1: the zone's edge, 1.3: 30% further out)
  *  @internal */
@@ -45,10 +47,23 @@ export function stepSmileEyes(e: number, on: boolean, w: number, dt: number): [n
   return [now ? Math.min(1, e + k) : Math.max(0, e - k), now]
 }
 
-/** how opaque the smile patch's eyes are drawn: the switch (stepSmileEyes) eased, held to the rest of the patch where
- *  that is hidden or whole (`a`: patchAlpha), so a smile of 0 or 1 draws as it always has
+/** how opaque the smile patch's eyes are drawn this frame, from `prev` last frame: the switch `e` (stepSmileEyes),
+ *  eased, while the smile shown `w` settles between hidden and whole (the smile asked for, `goal`, there); on its way
+ *  to whole or to hidden, the rest of the patch, never back the other way (a smile coming whole from one held part of
+ *  the way keeps the eyes it shows): a switch of faces as in 0.7.3, to the pixel. Never more a frame than the switch's
+ *  own fade at its steepest, so going from one to the other never jumps
  *  @internal */
-export const smileEyesAlpha = (e: number, a: number) => (a >= 1 ? 1 : a <= 0 ? 0 : smooth(0, 1, e))
+export function smileEyesShown(prev: number, e: number, w: number, goal: number, dt: number): number {
+  const a = patchAlpha(w)
+  const want = goal >= 0.7 ? Math.max(a, prev) : goal <= 0.3 ? Math.min(a, prev) : smooth(0, 1, e)
+  const k = (1.5 * Math.max(0, dt)) / SMILE_EYES.fade
+  return Math.min(prev + k, Math.max(prev - k, want))
+}
+
+/** how opaque the smile patch's eyes are drawn: as shown (smileEyesShown), held to the rest of the patch where that is
+ *  hidden or whole (`a`: patchAlpha), so a smile of 0 or 1 draws as it always has
+ *  @internal */
+export const smileEyesAlpha = (e: number, a: number) => (a >= 1 ? 1 : a <= 0 ? 0 : e)
 
 /** the open eye's opacity (its patch, iris and highlights) at eye-open `open`. With the blink hand-over
  *  (Puppet.blinkHandover) it is drawn whole until it is squashed to a thin slit and goes between 0.06 and 0.03; without,

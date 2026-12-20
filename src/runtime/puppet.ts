@@ -22,7 +22,7 @@ import { CROUCH_CAM, TOP_ROOM, FB_ANKLE, FB_ANKLE_BAND, FB_CAM_SWAY, FB_GAIN, FB
   FB_HIP_BACK, FB_HIP_C, FB_HIP_IDLE, FB_HIP_K, FB_HIP_REACH, FB_HIP_SLIDE, FB_HIP_TILT, FB_SHOULDER_ANSWER, FB_WAIST,
   fitBox, fullBody, type Fit, type FullBody } from './fullbody'
 import {
-  OPEN_SHUT_BELOW, PARAM_RANGES, SMILE_EYES, defaultParams, defaultTuning, eyeFade, ownTuning, patchAlpha, smileEyesAlpha, smooth, stepSmileEyes, type Params, type Tuning,
+  OPEN_SHUT_BELOW, PARAM_RANGES, SMILE_EYES, defaultParams, defaultTuning, eyeFade, ownTuning, patchAlpha, smileEyesAlpha, smileEyesShown, smooth, stepSmileEyes, type Params, type Tuning,
 } from './params'
 import { CHAIN_THROW, NO_EFFECTS, cloneHairField, computeTalkCoupling, createEyeJelly, createHairField, effectsOf, facialReliefZ, fullBodyHemWave, fullBodyTorsoTwist, glassesReliefZ, sampleHairLR, shoulderTwistDy, stepEyeJellyPair, stepHairField, stepSpring2, makeSpring2, type Effects, type EyeJelly, type HairFieldState, type Spring2 } from './dynamics'
 import type { ReactFace, ReactionIds, SoftRig, TouchReaction } from './parts'
@@ -345,6 +345,9 @@ export class Puppet {
   /** the smile patch's own eyes: how far they are switched in (0..1), and whether toward in (stepSmileEyes) */
   private smileEyes = 0
   private smileEyesOn = false
+  /** and how opaque they are drawn (smileEyesShown); the touch reaction's smile as asked for (0: none) */
+  private smileEyesDrawn = 0
+  private reactSmile = 0
   /** toggle slots declared by the loaded model (toggles.ts), orthogonal to expressions */
   private toggleStore = new ToggleStore()
   /** brow transparency & 3-point curve shaping (model.brow_style or setBrowStyle()) */
@@ -624,6 +627,7 @@ export class Puppet {
     }
     Object.assign(this, { lastHead: { ...b.lastHead }, drive: { ...b.drive }, body: { ...b.body }, bust: { ...b.bust }, fbm: { ...b.fbm }, sway: { ...b.sway },
       crouch: b.crouch, dip: b.dip, expr: { ...b.expr }, smileShown: b.smileShown, smileEyes: b.smileEyes, smileEyesOn: b.smileEyesOn,
+      smileEyesDrawn: b.smileEyesDrawn, reactSmile: b.reactSmile,
       hairField: cloneHairField(b.hairField), jelly: { L: { ...b.jelly.L }, R: { ...b.jelly.R } } })
     this.lashSpring.carry(b.lashSpring)
     this.toggleStore.carry(b.toggleStore)
@@ -1203,7 +1207,7 @@ export class Puppet {
   }
   /** how opaque a smile patch's own eyes are drawn (its eyeZone), `a` the rest of it (exprAlpha); a patch without: a */
   private eyesAlpha(L: GLLayer, a: number) {
-    return L.eyeZone ? smileEyesAlpha(this.smileEyes, a) : a
+    return L.eyeZone ? smileEyesAlpha(this.smileEyesDrawn, a) : a
   }
   /** an expression's weight as set (the smile as shown), or the touch reaction's where it shows more of it */
   private exprOf(param: string) {
@@ -1721,7 +1725,9 @@ export class Puppet {
     this.time += dt
     const P = this.params
     this.smileShown += (P.smile - this.smileShown) * Math.min(1, dt * 7)
-    ;[this.smileEyes, this.smileEyesOn] = stepSmileEyes(this.smileEyes, this.smileEyesOn, this.exprOf('smile'), dt)
+    const smileW = this.exprOf('smile')
+    ;[this.smileEyes, this.smileEyesOn] = stepSmileEyes(this.smileEyes, this.smileEyesOn, smileW, dt)
+    this.smileEyesDrawn = smileEyesShown(this.smileEyesDrawn, this.smileEyes, smileW, Math.max(P.smile, this.reactSmile), dt)
     this.toggleStore.step(dt)
     this.stepMouth(dt)
     this.fx = effectsOf(this.tuning, this.model.profile?.id === 'mascot', this.keys.length > 0, this.physicsScale)
@@ -2068,6 +2074,7 @@ export class Puppet {
    *  goes */
   private stepReaction(dt: number, cheekGain = partsGains(this.tuning).cheek) {
     const S = this.soft
+    this.reactSmile = 0
     if (!(S?.hasCheeks ?? S?.shifts.some((R) => R.kind === 'cheek'))) { this.reactFaces = []; return }
     const ids = this.touchIds()
     // the cheeks off, or a reaction with nothing this model shows: none at once (a frame as without them)
@@ -2079,6 +2086,7 @@ export class Puppet {
     const keep = Math.max(0, Math.min(1, 1 - (this.away || 0)))
     const on = id !== null ? reactionOn(this.time, t, held, this.touchReaction, other) * keep : 0
     this.reactFaces = stepReactions(this.reactFaces, id, on, dt)
+    this.reactSmile = id === 'smile' ? on : 0
   }
   /** the touch reaction's face on top and its weight as shown now; null when none shows */
   get touchReactionShown(): { expression: string; weight: number } | null {
@@ -2676,7 +2684,7 @@ export class Puppet {
     this.fbm = { hs: 0, hv: 0, tilt: 0, tanTilt: 0, hem: 0, hemV: 0, breath: 0 }
     this.crouch = 0; this.dip = 0; this.pv.roll = NaN
     this.soft?.reset()
-    this.reactFaces = []; this.pressN = 0
+    this.reactFaces = []; this.pressN = 0; this.reactSmile = 0
     this.lashSpring.reset(this.drawnOpen(this.params.eyeLOpen), this.drawnOpen(this.params.eyeROpen))
   }
 
