@@ -22,10 +22,12 @@ neutral or going back to it eases every frame as in 0.7.2 and 0.7.3. Nothing to 
   closed eyes, faded in over the open eyes, and both showed at once. A video, a still or a chat reply that held a smile
   there showed it plainly. While a smile settles there, the patch's eyes now switch around each eye instead of fading:
   in once the smile shown passes 0.52, out once it drops to 0.48, each time in a 60 ms fade; the rest of the patch (the
-  mouth, the cheeks) fades as before. A smile on its way to 0 or to whole (a switch of faces, a smile let go) takes its
-  eyes along with the rest of the patch, as in 0.7.3, so they keep pace with the mouth. Where the patch is hidden or
-  whole the switch has no say, so a smile of 0 or 1, every other expression, blinks and the gaze draw as in 0.7.3, to
-  the pixel (39 models, 11 of them full body, every pose of the release check, with the effects off and on).
+  mouth, the cheeks) fades as before. A smile switched to 0 or to whole (a switch of faces, a smile let go: the smile
+  asked for is then 0.3 or less, or 0.7 or more) takes its eyes along with the rest of the patch, as in 0.7.3, so they
+  keep pace with the mouth; one that eases through the middle on its way (dozing, a tracked smile, a smoothing
+  `parameterProfile`) switches them as it passes, as a held one does. Where the patch is hidden or whole the switch has
+  no say, so a smile of 0 or 1, every other expression, blinks and the gaze draw as in 0.7.3, to the pixel (39 models,
+  11 of them full body, every pose of the release check, with the effects off and on).
 
 ## 0.7.3
 

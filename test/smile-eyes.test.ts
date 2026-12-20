@@ -14,10 +14,10 @@ function play(targets: number[], { fps = 60, hold = 2, from = 0, e0 = 0, on0 = f
   const frames: { w: number; a: number; eyes: number }[] = []
   for (const target of targets) {
     for (let i = 0; i < Math.round(hold * fps); i++) {
-      const dt = 1 / fps
+      const dt = 1 / fps, before = w
       w += (target - w) * Math.min(1, dt * 7);
       [e, on] = stepSmileEyes(e, on, w, dt)
-      shown = smileEyesShown(shown, e, w, target, dt)
+      shown = smileEyesShown(shown, e, w, target, dt, before)
       const a = patchAlpha(w)
       frames.push({ w, a, eyes: smileEyesAlpha(shown, a) })
     }
@@ -25,7 +25,8 @@ function play(targets: number[], { fps = 60, hold = 2, from = 0, e0 = 0, on0 = f
   return frames
 }
 
-/** no frame jumps further than one of the switch's own fade steps at its steepest */
+/** no frame moves the eyes further than one of the switch's own fade steps at its steepest, beyond what the rest of the
+ *  patch moved that frame */
 const steepest = (fps: number) => Math.min(1, 1.5 / (fps * SMILE_EYES.fade)) + 1e-9
 
 test('a smile held anywhere shows one pair of eyes, whichever way it came', () => {
@@ -80,11 +81,41 @@ test('a smile coming whole or going takes its eyes along with the rest of it, ne
         assert.ok(Math.abs(x.eyes - x.a) <= 0.25, `${fps} fps ${from}->${to}: eyes ${x.eyes.toFixed(3)}, patch ${x.a.toFixed(3)}`)
       }
       let jump = 0
-      for (let i = 1; i < f.length; i++) jump = Math.max(jump, Math.abs(f[i].eyes - f[i - 1].eyes))
+      for (let i = 1; i < f.length; i++) jump = Math.max(jump, Math.abs(f[i].eyes - f[i - 1].eyes) - Math.abs(f[i].a - f[i - 1].a))
       assert.ok(jump <= steepest(fps), `${fps} fps ${from}->${to}: a step of ${jump.toFixed(3)}`)
       assert.equal(f[f.length - 1].eyes, patchAlpha(to) >= 0.5 ? 1 : 0)
     }
   }
+})
+
+test('a smile coming in faster than the switch fades (a touch reaction: in 0.12 s) still has its eyes with it', () => {
+  for (const fps of [30, 60, 144]) {
+    for (const to of [0.8, 1]) {
+      let w = 0, e = 0, on = false, shown = 0
+      for (let i = 0; i < fps; i++) {
+        const dt = 1 / fps, before = w
+        w = Math.min(to, w + dt / 0.12);
+        [e, on] = stepSmileEyes(e, on, w, dt)
+        shown = smileEyesShown(shown, e, w, to, dt, before)
+        const a = patchAlpha(w)
+        assert.equal(smileEyesAlpha(shown, a), a, `${fps} fps to ${to}, frame ${i + 1}`)
+      }
+    }
+  }
+})
+
+test('a smile asked for that eases through the middle (dozing, tracked, smoothed) shows one pair of eyes there', () => {
+  // the smile asked for falls from 1 to 0 over half a second: while it is between 0.3 and 0.7 the eyes are the switch's
+  let w = 1, e = 1, on = true, shown = 1
+  const smooth01 = (x: number) => x * x * (3 - 2 * x)
+  for (let i = 0; i < 60; i++) {
+    const dt = 1 / 60, goal = Math.max(0, 1 - (i + 1) / 30), before = w
+    w += (goal - w) * Math.min(1, dt * 7);
+    [e, on] = stepSmileEyes(e, on, w, dt)
+    shown = smileEyesShown(shown, e, w, goal, dt, before)
+    if (goal > 0.3 && goal < 0.7) assert.ok(Math.abs(shown - smooth01(e)) < 1e-12, `frame ${i + 1}: ${shown} for the switch's ${smooth01(e)}`)
+  }
+  assert.equal(shown, 0)
 })
 
 test('a smile settling between hidden and whole switches its eyes in a short fade, at 60, 30 and 24 fps', () => {
@@ -95,7 +126,7 @@ test('a smile settling between hidden and whole switches its eyes in a short fad
       const between = f.filter((x) => x.eyes > 0 && x.eyes < 1)
       assert.ok(between.length * (1 / fps) <= SMILE_EYES.fade + 1 / fps, `${fps} fps ${from}->${to}: ${between.length} frames between`)
       let jump = 0
-      for (let i = 1; i < f.length; i++) jump = Math.max(jump, Math.abs(f[i].eyes - f[i - 1].eyes))
+      for (let i = 1; i < f.length; i++) jump = Math.max(jump, Math.abs(f[i].eyes - f[i - 1].eyes) - Math.abs(f[i].a - f[i - 1].a))
       assert.ok(jump <= steepest(fps), `${fps} fps ${from}->${to}: a step of ${jump.toFixed(3)}`)
       assert.equal(f[f.length - 1].eyes, to >= 0.5 ? 1 : 0)
     }
@@ -107,7 +138,7 @@ test('from a held half smile to a whole one or none, and back, the eyes never ju
     for (const path of [[0.5, 1], [0.5, 0], [0.6, 0], [0.45, 1], [1, 0.5, 1], [0, 0.6, 0.35, 1, 0.5, 0]]) {
       const f = play(path, { fps, hold: 0.7 })
       let jump = 0
-      for (let i = 1; i < f.length; i++) jump = Math.max(jump, Math.abs(f[i].eyes - f[i - 1].eyes))
+      for (let i = 1; i < f.length; i++) jump = Math.max(jump, Math.abs(f[i].eyes - f[i - 1].eyes) - Math.abs(f[i].a - f[i - 1].a))
       assert.ok(jump <= steepest(fps), `${fps} fps ${path.join('->')}: a step of ${jump.toFixed(3)}`)
     }
   }
@@ -120,10 +151,10 @@ test('a smile held between hidden and whole draws its eyes as 0.7.4 first did: t
     for (const [from, to] of [[0, 0.6], [1, 0.4], [0, 0.45], [1, 0.55], [0.45, 0.6], [0.6, 0.5]]) {
       let w = from, e = from >= 0.5 ? 1 : 0, on = e === 1, shown = e
       for (let i = 0; i < fps; i++) {
-        const dt = 1 / fps
+        const dt = 1 / fps, before = w
         w += (to - w) * Math.min(1, dt * 7);
         [e, on] = stepSmileEyes(e, on, w, dt)
-        shown = smileEyesShown(shown, e, w, to, dt)
+        shown = smileEyesShown(shown, e, w, to, dt, before)
         assert.equal(shown, smooth01(e), `${fps} fps ${from}->${to}, frame ${i + 1}`)
       }
     }

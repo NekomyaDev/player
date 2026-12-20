@@ -657,6 +657,7 @@ export abstract class PlayerBase<Info extends { expressions: { id: string }[] }>
     const expr = this.shownExpr
     for (const key of Object.keys(expr)) delete expr[key]
     for (const [key, w] of Object.entries(pose.expr ?? {})) expr[key] = clamp(finite(w, 0), 0, 1)
+    this.exprHold = 0; this.exprPrev = null; this.exprGoing = null  // a switch under way was between the faces it replaced
     if (pose.toggles && typeof pose.toggles === 'object') this.applyToggles(pose.toggles)
     this.replaying = true; this.replaySize = size ?? null
     this.renderSize = this.replaySize
@@ -763,12 +764,13 @@ export abstract class PlayerBase<Info extends { expressions: { id: string }[] }>
       const isTarget = k === activeId
       if (k === held && !isTarget) continue
       const goal = isTarget ? activeW * visible : 0
-      const r = k === coming ? 3 : k === this.exprGoing ? 2 : 1
+      const r = k === coming ? 3 : k === this.exprGoing && !isTarget ? 2 : 1
       const next = E[k] + (goal - E[k]) * (rate === Infinity ? 1 : Math.min(1, dt * rate * r))
       if (k === this.exprGoing && (next < 0.3 || isTarget)) this.exprGoing = null
       if (!isTarget && next < 0.002 && goal === 0) delete E[k]
       else E[k] = next
     }
+    if (this.exprGoing !== null && !(this.exprGoing in E)) this.exprGoing = null
     // what the drivers wrote, kept to numbers (a NaN would stay in a full-body character's springs for good)
     const M = f.move
     M.x = finite(M.x, 0); M.y = finite(M.y, 0); M.s = finite(M.s, 1); f.talk = finite(f.talk, 0)

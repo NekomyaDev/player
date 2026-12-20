@@ -135,12 +135,30 @@ test('2D: switching faces quickly holds only the face just left; one from before
     for (const f of step(4)) worst = Math.max(worst, Object.entries(f.expr).filter(([k, v]) => k !== id && v > 0.3).length)
   }
   assert.ok(worst <= 2, `faces other than the new one over 0.3 at once: ${worst}`)
-  // a face asked for again while it goes is the face again, at the usual rate
+  // a face asked for again while it goes is the face again, at the usual rate from its first frame
   p.setExpression('angry', 1, { speed: 0 }); step(2)
   p.setExpression('shy', 1); step(4)
+  const going = p.getPose().expr.angry ?? 0
+  assert.ok(going < 1 && going > 0.3, `angry going: ${going}`)
   p.setExpression('angry', 1)
-  const back = step(3), a0 = back[0].expr.angry
-  assert.ok(Math.abs(back[1].expr.angry - (a0 + (1 - a0) * (8 / 60))) < 1e-9, 'angry back at 8 per second')
+  const back = step(3)
+  near(back[0].expr.angry, going + (1 - going) * (8 / 60), 'angry back at 8 per second, first frame')
+  near(back[1].expr.angry, back[0].expr.angry + (1 - back[0].expr.angry) * (8 / 60), 'and the next')
+})
+
+test('2D: a recorded pose drawn (renderPose) ends a switch under way; from neutral after it, as in 0.7.2', async (t) => {
+  const { p, step } = await (await harness(t))()
+  p.setExpression('angry', 1, { speed: 0 }); step(2)
+  p.setExpression('shy', 1); step(4)  // angry let go, going
+  p.pause()
+  p.renderPose({ ...p.getPose(), expr: {} })
+  p.play()
+  p.setExpression('angry', 1)
+  const come = step(30), want = plain(0, 1, 30)
+  come.forEach((f, i) => near(f.expr.angry, want[i], `in, frame ${i + 1}`))
+  p.setExpression(null)
+  const go = step(20), out = plain(come.at(-1)!.expr.angry, 0, 20)
+  go.forEach((f, i) => near(f.expr.angry, out[i], `out, frame ${i + 1}`))
 })
 
 test('2D: dozing or a move with a face of its own lets the face just left go at once', async (t) => {

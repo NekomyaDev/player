@@ -345,8 +345,10 @@ export class Puppet {
   /** the smile patch's own eyes: how far they are switched in (0..1), and whether toward in (stepSmileEyes) */
   private smileEyes = 0
   private smileEyesOn = false
-  /** and how opaque they are drawn (smileEyesShown); the touch reaction's smile as asked for (0: none) */
+  /** and how opaque they are drawn (smileEyesShown), at the smile shown then (smileEyesW); the touch reaction's smile as
+   *  asked for (0: none) */
   private smileEyesDrawn = 0
+  private smileEyesW = 0
   private reactSmile = 0
   /** toggle slots declared by the loaded model (toggles.ts), orthogonal to expressions */
   private toggleStore = new ToggleStore()
@@ -627,7 +629,7 @@ export class Puppet {
     }
     Object.assign(this, { lastHead: { ...b.lastHead }, drive: { ...b.drive }, body: { ...b.body }, bust: { ...b.bust }, fbm: { ...b.fbm }, sway: { ...b.sway },
       crouch: b.crouch, dip: b.dip, expr: { ...b.expr }, smileShown: b.smileShown, smileEyes: b.smileEyes, smileEyesOn: b.smileEyesOn,
-      smileEyesDrawn: b.smileEyesDrawn, reactSmile: b.reactSmile,
+      smileEyesDrawn: b.smileEyesDrawn, smileEyesW: b.smileEyesW, reactSmile: b.reactSmile,
       hairField: cloneHairField(b.hairField), jelly: { L: { ...b.jelly.L }, R: { ...b.jelly.R } } })
     this.lashSpring.carry(b.lashSpring)
     this.toggleStore.carry(b.toggleStore)
@@ -1725,9 +1727,6 @@ export class Puppet {
     this.time += dt
     const P = this.params
     this.smileShown += (P.smile - this.smileShown) * Math.min(1, dt * 7)
-    const smileW = this.exprOf('smile')
-    ;[this.smileEyes, this.smileEyesOn] = stepSmileEyes(this.smileEyes, this.smileEyesOn, smileW, dt)
-    this.smileEyesDrawn = smileEyesShown(this.smileEyesDrawn, this.smileEyes, smileW, Math.max(P.smile, this.reactSmile), dt)
     this.toggleStore.step(dt)
     this.stepMouth(dt)
     this.fx = effectsOf(this.tuning, this.model.profile?.id === 'mascot', this.keys.length > 0, this.physicsScale)
@@ -1749,6 +1748,12 @@ export class Puppet {
       if (soft?.shifts.length) this.stepShift(subDt, t, gains!.cheek, gains!.mass)
     }
     if (S?.hasCheeks || this.reactFaces.length) this.stepReaction(dt, gains?.cheek ?? 0)
+    else this.reactSmile = 0  // (one carried from a character with cheeks to one without goes with them)
+    // the smile's own eyes, from the smile as this frame draws it (the touch reaction's included, stepped just above)
+    const smileW = this.exprOf('smile')
+    ;[this.smileEyes, this.smileEyesOn] = stepSmileEyes(this.smileEyes, this.smileEyesOn, smileW, dt)
+    this.smileEyesDrawn = smileEyesShown(this.smileEyesDrawn, this.smileEyes, smileW, Math.max(P.smile, this.reactSmile), dt, this.smileEyesW)
+    this.smileEyesW = smileW
     if (mesh) this.deform(gains)
   }
 

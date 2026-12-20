@@ -31,9 +31,9 @@ export const patchAlpha = (w: number) => smooth(0.3, 0.7, w)
 /** The smile patch's own eyes (a smile's closed eyes, drawn over the open ones) do not fade with the rest of the patch
  *  where a smile stays between hidden and whole: half of each showed two pairs of eyes at any smile held between 0.3
  *  and 0.7. Around each eye they switch instead, in `fade` s, once the smile shown passes `on` (and back once it drops
- *  to `off`): a held smile shows one pair or the other, and the face around them fades as before. A smile on its way to
- *  hidden or whole (a switch of faces, a smile let go) takes its eyes along with the rest of it, as before 0.7.4, so
- *  they keep pace with the mouth (smileEyesShown). Where the patch is hidden or whole they are too (patchAlpha 0, 1).
+ *  to `off`): a held smile shows one pair or the other, and the face around them fades as before. A smile asked for at
+ *  0.3 or less, or 0.7 or more (a switch of faces, a smile let go) takes its eyes along with the rest of it, as before
+ *  0.7.4, so they keep pace with the mouth (smileEyesShown). Where the patch is hidden or whole they are too (patchAlpha 0, 1).
  *  `margin`: how much larger than the eye's layers the switched zone is (of their size); `soft`: where its edge has
  *  faded out (1: the zone's edge, 1.3: 30% further out)
  *  @internal */
@@ -48,15 +48,17 @@ export function stepSmileEyes(e: number, on: boolean, w: number, dt: number): [n
 }
 
 /** how opaque the smile patch's eyes are drawn this frame, from `prev` last frame: the switch `e` (stepSmileEyes),
- *  eased, while the smile shown `w` settles between hidden and whole (the smile asked for, `goal`, there); on its way
- *  to whole or to hidden, the rest of the patch, never back the other way (a smile coming whole from one held part of
- *  the way keeps the eyes it shows): a switch of faces as in 0.7.3, to the pixel. Never more a frame than the switch's
- *  own fade at its steepest, so going from one to the other never jumps
+ *  eased, while the smile asked for (`goal`) is between hidden and whole, so a smile held there, or easing through
+ *  there (dozing, a tracked smile, a smoothed one), shows one pair of eyes; once the smile asked for is 0.3 or less, or
+ *  0.7 or more (a switch of faces, a smile let go), the rest of the patch at the smile shown `w`, never back the other
+ *  way (a smile coming whole from one held part of the way keeps the eyes it shows): as in 0.7.3, to the pixel. A frame
+ *  moves them no further than the switch's own fade at its steepest plus what the rest of the patch moved (from the
+ *  smile shown last frame, `before`), so going from one to the other never jumps and following never falls behind
  *  @internal */
-export function smileEyesShown(prev: number, e: number, w: number, goal: number, dt: number): number {
+export function smileEyesShown(prev: number, e: number, w: number, goal: number, dt: number, before = w): number {
   const a = patchAlpha(w)
   const want = goal >= 0.7 ? Math.max(a, prev) : goal <= 0.3 ? Math.min(a, prev) : smooth(0, 1, e)
-  const k = (1.5 * Math.max(0, dt)) / SMILE_EYES.fade
+  const k = (1.5 * Math.max(0, dt)) / SMILE_EYES.fade + Math.abs(a - patchAlpha(before))
   return Math.min(prev + k, Math.max(prev - k, want))
 }
 
