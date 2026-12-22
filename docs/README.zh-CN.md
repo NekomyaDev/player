@@ -9,8 +9,11 @@
 一个小巧的 WebGL2 播放器，能播 LivLiv、VRM 和分层 PSD 角色。几行代码，先送你 23 个角色。</p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily?language=TypeScript" alt="livliv-dev%2Fplayer | Trendshift" width="250" height="55"/></a><br>
+  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily" alt="livliv-dev%2Fplayer | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily?language=TypeScript" alt="livliv-dev%2Fplayer | Trendshift TypeScript" width="250" height="55"/></a><br>
   <a href="https://www.npmjs.com/package/@livliv-dev/player"><img alt="npm" src="https://img.shields.io/npm/v/@livliv-dev/player?color=ff6fae"></a>
+  <a href="https://www.npmjs.com/package/@livliv-dev/player"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@livliv-dev/player?color=ff6fae"></a>
+  <a href="https://github.com/livliv-dev/player/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/livliv-dev/player?color=a98bff"></a>
   <a href="../LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-a98bff"></a>
 </p>
 
@@ -87,6 +90,12 @@ await loadAny(player, input.files[0])   // 一个分层 .psd：马上就能动
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/d03ft/"><img src="../characters/d03ft/cover.webp" width="110" alt="Nana"></a><br><b>Nana <sub>(精修版)</sub></b><br><a href="https://livliv-dev.github.io/player/characters/d03ft.livliv"><code>d03ft</code></a></td>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/char07/"><img src="../characters/char07/cover.webp" width="110" alt="Sora"></a><br><b>Sora</b><br><a href="https://livliv-dev.github.io/player/characters/char07.livliv"><code>char07</code></a></td>
   </tr>
+</table>
+
+<details>
+<summary><b>展开全部 23 个角色</b>（其余 11 个，含 4 个全身角色）</summary>
+
+<table>
   <tr>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/k02/"><img src="../characters/k02/cover.webp" width="110" alt="Elio"></a><br><b>Elio</b><br><a href="https://livliv-dev.github.io/player/characters/k02.livliv"><code>k02</code></a></td>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/d02/"><img src="../characters/d02/cover.webp" width="110" alt="Leo"></a><br><b>Leo</b><br><a href="https://livliv-dev.github.io/player/characters/d02.livliv"><code>d02</code></a></td>
@@ -104,6 +113,8 @@ await loadAny(player, input.files[0])   // 一个分层 .psd：马上就能动
     <td></td>
   </tr>
 </table>
+
+</details>
 
 可以直接用 URL 加载：`https://livliv-dev.github.io/player/characters/<id>.livliv`（带 CORS），也可以把
 [`characters/`](../characters/) 里的文件夹复制到你的页面旁边。[`index.json`](https://livliv-dev.github.io/player/characters/index.json)
@@ -143,6 +154,14 @@ await loadAny(player, input.files[0])   // 一个分层 .psd：马上就能动
 - **[nanobanana3-live2d-playground](https://github.com/VITASID57/nanobanana3-live2d-playground)**：Nano Banana 3 透明图层互动游乐场，支持手绘闭眼侧车层与 3D 分层检视。
 
 所有导入均在浏览器端完成格式解析，请使用自己的角色素材并遵守各项目协议。
+
+### 集成项目
+
+已集成 `@livliv-dev/player` 的开源应用与框架：
+
+- **[AITuberKit](https://github.com/tegnike/aituber-kit)**：开源 AI VTuber 对话框架，内置 LivLiv Player 支持。
+- **[LivLiv Stage](https://github.com/livliv-dev/stage)**：开源 AI 角色直播与互动舞台。
+- **[音色工坊（`dsh-plugin-xiaomi-mimo-tts`）](https://github.com/ppy-web/dsh-plugin-xiaomi-mimo-tts)**：DeepSeek Harness 实时语音通话与桌面陪伴插件。
 
 <details>
 <summary><b>细则</b>：角色许可、AI、Live2D、嵌入、开发</summary>

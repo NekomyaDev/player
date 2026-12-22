@@ -9,8 +9,11 @@
 LivLiv・VRM・レイヤー分けした PSD のキャラクターを再生する、小さな WebGL2 プレイヤー。数行のコードで動き出して、キャラクター 23 体付き。</p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily?language=TypeScript" alt="livliv-dev%2Fplayer | Trendshift" width="250" height="55"/></a><br>
+  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily" alt="livliv-dev%2Fplayer | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily?language=TypeScript" alt="livliv-dev%2Fplayer | Trendshift TypeScript" width="250" height="55"/></a><br>
   <a href="https://www.npmjs.com/package/@livliv-dev/player"><img alt="npm" src="https://img.shields.io/npm/v/@livliv-dev/player?color=ff6fae"></a>
+  <a href="https://www.npmjs.com/package/@livliv-dev/player"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@livliv-dev/player?color=ff6fae"></a>
+  <a href="https://github.com/livliv-dev/player/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/livliv-dev/player?color=a98bff"></a>
   <a href="../LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-a98bff"></a>
 </p>
 
@@ -87,6 +90,12 @@ await loadAny(player, input.files[0])   // レイヤー分けした .psd：す�
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/d03ft/"><img src="../characters/d03ft/cover.webp" width="110" alt="Nana"></a><br><b>Nana <sub>(精細版)</sub></b><br><a href="https://livliv-dev.github.io/player/characters/d03ft.livliv"><code>d03ft</code></a></td>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/char07/"><img src="../characters/char07/cover.webp" width="110" alt="Sora"></a><br><b>Sora</b><br><a href="https://livliv-dev.github.io/player/characters/char07.livliv"><code>char07</code></a></td>
   </tr>
+</table>
+
+<details>
+<summary><b>全 23 体を見る</b>（残り 11 体・全身キャラクター 4 体を含む）</summary>
+
+<table>
   <tr>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/k02/"><img src="../characters/k02/cover.webp" width="110" alt="Elio"></a><br><b>Elio</b><br><a href="https://livliv-dev.github.io/player/characters/k02.livliv"><code>k02</code></a></td>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/d02/"><img src="../characters/d02/cover.webp" width="110" alt="Leo"></a><br><b>Leo</b><br><a href="https://livliv-dev.github.io/player/characters/d02.livliv"><code>d02</code></a></td>
@@ -104,6 +113,8 @@ await loadAny(player, input.files[0])   // レイヤー分けした .psd：す�
     <td></td>
   </tr>
 </table>
+
+</details>
 
 URL でそのまま読み込めます：`https://livliv-dev.github.io/player/characters/<id>.livliv`（CORS 付き）。[`characters/`](../characters/) のフォルダをページの横にコピーしても使えます。一覧は [`index.json`](https://livliv-dev.github.io/player/characters/index.json) にあります。各キャラクターには `cover.webp` があり、読み込み中に表示できます（`poster` オプション）。全身キャラクターの表示範囲は `player.view.fit` で `'frame'`・`'knee'`・`'whole'` から選べます。
 
@@ -138,6 +149,14 @@ AI を使ったキャラクター制作のツール群、[プレイヤーとそ�
 - **[nanobanana3-live2d-playground](https://github.com/VITASID57/nanobanana3-live2d-playground)**：手描き閉じ目レイヤーや 3D レイヤー表示も楽しめる Nano Banana 3 透過レイヤープレイグラウンド。
 
 読み込みはすべてブラウザ内での形式解析のみです。ご自身のキャラクター素材で、各プロジェクトのライセンスに従ってお使いください。
+
+### 導入事例
+
+`@livliv-dev/player` を組み込んでいるオープンソースのアプリ・フレームワーク：
+
+- **[AITuberKit](https://github.com/tegnike/aituber-kit)**：LivLiv Player に対応したオープンソースの AI VTuber 対話フレームワーク。
+- **[LivLiv Stage](https://github.com/livliv-dev/stage)**：AI キャラクター向けのオープンソース配信・インタラクティブステージ。
+- **[音色工坊（`dsh-plugin-xiaomi-mimo-tts`）](https://github.com/ppy-web/dsh-plugin-xiaomi-mimo-tts)**：DeepSeek Harness 向けのリアルタイム音声通話・デスクトップ常駐プラグイン。
 
 <details>
 <summary><b>細かいこと</b>：キャラクターのライセンス、AI、Live2D、埋め込み、開発</summary>

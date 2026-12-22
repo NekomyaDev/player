@@ -9,8 +9,11 @@
 A small WebGL2 player for LivLiv, VRM and layered PSD characters. A few lines of code, and 23 characters to start with.</p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily?language=TypeScript" alt="livliv-dev%2Fplayer | Trendshift" width="250" height="55"/></a><br>
+  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily" alt="livliv-dev%2Fplayer | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily?language=TypeScript" alt="livliv-dev%2Fplayer | Trendshift TypeScript" width="250" height="55"/></a><br>
   <a href="https://www.npmjs.com/package/@livliv-dev/player"><img alt="npm" src="https://img.shields.io/npm/v/@livliv-dev/player?color=ff6fae"></a>
+  <a href="https://www.npmjs.com/package/@livliv-dev/player"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@livliv-dev/player?color=ff6fae"></a>
+  <a href="https://github.com/livliv-dev/player/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/livliv-dev/player?color=a98bff"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-a98bff"></a>
 </p>
 
@@ -91,6 +94,12 @@ their lashes. With one mouth, it makes the others. A folder or ZIP of part PNGs 
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/d03ft/"><img src="characters/d03ft/cover.webp" width="110" alt="Nana"></a><br><b>Nana <sub>(refined)</sub></b><br><a href="https://livliv-dev.github.io/player/characters/d03ft.livliv"><code>d03ft</code></a></td>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/char07/"><img src="characters/char07/cover.webp" width="110" alt="Sora"></a><br><b>Sora</b><br><a href="https://livliv-dev.github.io/player/characters/char07.livliv"><code>char07</code></a></td>
   </tr>
+</table>
+
+<details>
+<summary><b>Show all 23 characters</b> (11 more, including 4 full-body)</summary>
+
+<table>
   <tr>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/k02/"><img src="characters/k02/cover.webp" width="110" alt="Elio"></a><br><b>Elio</b><br><a href="https://livliv-dev.github.io/player/characters/k02.livliv"><code>k02</code></a></td>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/d02/"><img src="characters/d02/cover.webp" width="110" alt="Leo"></a><br><b>Leo</b><br><a href="https://livliv-dev.github.io/player/characters/d02.livliv"><code>d02</code></a></td>
@@ -108,6 +117,8 @@ their lashes. With one mouth, it makes the others. A folder or ZIP of part PNGs 
     <td></td>
   </tr>
 </table>
+
+</details>
 
 Load one by URL, `https://livliv-dev.github.io/player/characters/<id>.livliv` (served with CORS), or copy its folder
 from [`characters/`](characters/) next to your page. [`index.json`](https://livliv-dev.github.io/player/characters/index.json)
@@ -151,6 +162,14 @@ Made something with it? Show us on [Discord](https://discord.gg/ac5qF36T2H) or [
 - **[nanobanana3-live2d-playground](https://github.com/VITASID57/nanobanana3-live2d-playground)** — Interactive Nano Banana 3 transparent-layer playground with sidecar closed-eye layers and 3D layer inspection.
 
 All imports run locally in the browser. Bring your own artwork and follow each project's licence.
+
+### Integrations
+
+Apps and frameworks running `@livliv-dev/player`:
+
+- **[AITuberKit](https://github.com/tegnike/aituber-kit)** — Open-source AI VTuber chat framework with built-in LivLiv Player support.
+- **[LivLiv Stage](https://github.com/livliv-dev/stage)** — Open-source stage and interactive stream view for AI characters.
+- **[Voice Studio (`dsh-plugin-xiaomi-mimo-tts`)](https://github.com/ppy-web/dsh-plugin-xiaomi-mimo-tts)** — DeepSeek Harness real-time voice call and desktop companion plugin.
 
 <details>
 <summary><b>The fine print</b>: character licence, AI, Live2D, embedding, developing</summary>

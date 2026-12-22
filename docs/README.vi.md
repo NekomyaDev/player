@@ -9,8 +9,11 @@
 Một trình phát WebGL2 nhỏ gọn cho nhân vật LivLiv, VRM và PSD nhiều lớp. Vài dòng code, kèm sẵn 23 nhân vật để bắt đầu.</p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily?language=TypeScript" alt="livliv-dev%2Fplayer | Trendshift" width="250" height="55"/></a><br>
+  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily" alt="livliv-dev%2Fplayer | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/338605?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-338605" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/338605/daily?language=TypeScript" alt="livliv-dev%2Fplayer | Trendshift TypeScript" width="250" height="55"/></a><br>
   <a href="https://www.npmjs.com/package/@livliv-dev/player"><img alt="npm" src="https://img.shields.io/npm/v/@livliv-dev/player?color=ff6fae"></a>
+  <a href="https://www.npmjs.com/package/@livliv-dev/player"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@livliv-dev/player?color=ff6fae"></a>
+  <a href="https://github.com/livliv-dev/player/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/livliv-dev/player?color=a98bff"></a>
   <a href="../LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-a98bff"></a>
 </p>
 
@@ -87,6 +90,12 @@ await loadAny(player, input.files[0])   // một file .psd nhiều lớp: phát 
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/d03ft/"><img src="../characters/d03ft/cover.webp" width="110" alt="Nana"></a><br><b>Nana <sub>(bản tinh chỉnh)</sub></b><br><a href="https://livliv-dev.github.io/player/characters/d03ft.livliv"><code>d03ft</code></a></td>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/char07/"><img src="../characters/char07/cover.webp" width="110" alt="Sora"></a><br><b>Sora</b><br><a href="https://livliv-dev.github.io/player/characters/char07.livliv"><code>char07</code></a></td>
   </tr>
+</table>
+
+<details>
+<summary><b>Xem tất cả 23 nhân vật</b> (còn 11 nhân vật, gồm 4 nhân vật toàn thân)</summary>
+
+<table>
   <tr>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/k02/"><img src="../characters/k02/cover.webp" width="110" alt="Elio"></a><br><b>Elio</b><br><a href="https://livliv-dev.github.io/player/characters/k02.livliv"><code>k02</code></a></td>
     <td align="center"><a href="https://livliv-dev.github.io/player/example/demo.html?model=../characters/d02/"><img src="../characters/d02/cover.webp" width="110" alt="Leo"></a><br><b>Leo</b><br><a href="https://livliv-dev.github.io/player/characters/d02.livliv"><code>d02</code></a></td>
@@ -104,6 +113,8 @@ await loadAny(player, input.files[0])   // một file .psd nhiều lớp: phát 
     <td></td>
   </tr>
 </table>
+
+</details>
 
 Tải thẳng bằng URL: `https://livliv-dev.github.io/player/characters/<id>.livliv` (có CORS), hoặc chép thư mục của nhân vật trong [`characters/`](../characters/) đặt cạnh trang của bạn. [`index.json`](https://livliv-dev.github.io/player/characters/index.json) liệt kê tất cả. Mỗi nhân vật có một `cover.webp` để hiện trong lúc tải (tùy chọn `poster`), còn nhân vật toàn thân chọn khung hình bằng `player.view.fit`: `'frame'`, `'knee'` hoặc `'whole'`.
 
@@ -138,6 +149,14 @@ Chúng tôi đang mở mã nguồn cho bộ công cụ tạo nhân vật bằng 
 - **[nanobanana3-live2d-playground](https://github.com/VITASID57/nanobanana3-live2d-playground)** — Sân chơi lớp trong suốt Nano Banana 3 với lớp nhắm mắt vẽ tay và chế độ soi cấu trúc lớp 3D.
 
 Mọi quá trình nhập đều chỉ phân tích định dạng ngay trên trình duyệt. Hãy dùng tác phẩm của riêng bạn và tuân thủ giấy phép của từng dự án.
+
+### Dự án tích hợp
+
+Các ứng dụng và framework mã nguồn mở đang dùng `@livliv-dev/player`:
+
+- **[AITuberKit](https://github.com/tegnike/aituber-kit)** — Framework trò chuyện AI VTuber mã nguồn mở tích hợp sẵn LivLiv Player.
+- **[LivLiv Stage](https://github.com/livliv-dev/stage)** — Sân khấu tương tác và phát trực tiếp mã nguồn mở cho nhân vật AI.
+- **[Voice Studio (`dsh-plugin-xiaomi-mimo-tts`)](https://github.com/ppy-web/dsh-plugin-xiaomi-mimo-tts)** — Plugin gọi thoại thời gian thực và bạn đồng hành màn hình cho DeepSeek Harness.
 
 <details>
 <summary><b>Điều khoản nhỏ</b>: giấy phép nhân vật, AI, Live2D, nhúng, phát triển</summary>
