@@ -129,6 +129,7 @@ Chúng tôi đang mở mã nguồn cho bộ công cụ tạo nhân vật bằng 
 - **[Live2D-Parts-Splitter](https://github.com/sayaka-aiart/Live2D-Parts-Splitter)** — Công cụ tách lớp Nano Banana 3 độ phân giải cao, xuất tối đa 70 lớp ở định dạng PSD 2K–8K và `.l2dproj.zip`.
 - **[i-See-through](https://github.com/atemoyacode-sudo/i-See-through)** — Bộ tách lớp chạy nhanh trên CPU cục bộ (4 mô hình ONNX gọn nhẹ), xuất 24 lớp See-through và bản đồ độ sâu mà không cần GPU hay API key.
 - **[live2d-from-image](https://github.com/shino369/live2d-from-image)** — Agent Skill và pipeline CLI cho căn chỉnh lớp, kiểm tra chồng lấn và rig đầy đủ ra `.moc3` / VTube Studio qua PSD2Live.
+- **[Live2D-AutoRig](https://github.com/InariNGT-Ofiicial/Live2D-AutoRig)** — Công cụ tách lớp Nano Banana 3 theo kế hoạch LLM đa phương thức, gắn khung xoay đầu 9 hướng và vật lý đuôi tóc hai tầng, xuất gói chạy qua PSD2Live.
 - **[daisy-live2d-studio](https://github.com/mycyg/daisy-live2d-studio)** — Studio 54 lớp trên trình duyệt hỗ trợ xuất thư mục bộ phận và file ZIP dự án.
 - **[nano-live2d-studio](https://github.com/Return7-T/nano-live2d-studio)** — Studio tách 38 lớp hỗ trợ chế độ thú cưng màn hình trong suốt và nguồn OBS.
 - **[nano-banana-3-live2d-rig](https://github.com/fanhhh1103/nano-banana-3-live2d-rig)** — Công cụ tách 25 bộ phận RGBA đi kèm trình xem WebGL2 không phụ thuộc thư viện ngoài.

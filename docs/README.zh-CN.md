@@ -134,6 +134,7 @@ await loadAny(player, input.files[0])   // 一个分层 .psd：马上就能动
 - **[Live2D-Parts-Splitter](https://github.com/sayaka-aiart/Live2D-Parts-Splitter)**：高分辨率 Nano Banana 3 拆件工具，支持最多 70 层、2K–8K PSD 与 `.l2dproj.zip` 导出。
 - **[i-See-through](https://github.com/atemoyacode-sudo/i-See-through)**：纯 CPU 本地快速拆件工具（4 个轻量 ONNX 模型），无需显卡或 API Key 即可导出 24 层 See-through PSD 与深度图。
 - **[live2d-from-image](https://github.com/shino369/live2d-from-image)**：面向图层对齐、重叠质检与完整 `.moc3` / VTube Studio 绑定导出（经由 PSD2Live）的 Agent Skill 与 CLI 流水线。
+- **[Live2D-AutoRig](https://github.com/InariNGT-Ofiicial/Live2D-AutoRig)**：多模态 LLM 规划 Nano Banana 3 拆层、九向联合转头绑定与两段式发梢回摆物理，经由 PSD2Live 导出运行包。
 - **[daisy-live2d-studio](https://github.com/mycyg/daisy-live2d-studio)**：54 层浏览器拆件工作台，支持导出分件文件夹与工程 ZIP。
 - **[nano-live2d-studio](https://github.com/Return7-T/nano-live2d-studio)**：38 层拆件与实时驱动工作台，支持透明桌宠与 OBS 透明源。
 - **[nano-banana-3-live2d-rig](https://github.com/fanhhh1103/nano-banana-3-live2d-rig)**：25 部件 RGBA 拆件流程，附带零依赖 WebGL2 查看器。

@@ -129,6 +129,7 @@ AI を使ったキャラクター制作のツール群、[プレイヤーとそ�
 - **[Live2D-Parts-Splitter](https://github.com/sayaka-aiart/Live2D-Parts-Splitter)**：最大 70 レイヤー・2K〜8K PSD や `.l2dproj.zip` を書き出せる高解像度 Nano Banana 3 パーツ分割ツール。
 - **[i-See-through](https://github.com/atemoyacode-sudo/i-See-through)**：軽量 ONNX モデル 4 点で CPU のみで高速動作し、GPU や API キー不要で 24 層の See-through PSD と深度マップを出力。
 - **[live2d-from-image](https://github.com/shino369/live2d-from-image)**：レイヤー位置合わせ・重なり検証から、PSD2Live 経由の本格的な `.moc3` / VTube Studio 向けリギングまで扱える Agent Skill ＆ CLI パイプライン。
+- **[Live2D-AutoRig](https://github.com/InariNGT-Ofiicial/Live2D-AutoRig)**：マルチモーダル LLM による Nano Banana 3 パーツ分割、9 方向連動ヘッドリギングと 2 段階の髪揺れ物理を備え、PSD2Live 経由で出力できる自動モデリングツール。
 - **[daisy-live2d-studio](https://github.com/mycyg/daisy-live2d-studio)**：54 レイヤー構成のブラウザスタジオ（パーツフォルダー・プロジェクト ZIP 出力に対応）。
 - **[nano-live2d-studio](https://github.com/Return7-T/nano-live2d-studio)**：38 レイヤー分解に対応し、透過デスクトップマスコットや OBS ソースとしても使えるスタジオ。
 - **[nano-banana-3-live2d-rig](https://github.com/fanhhh1103/nano-banana-3-live2d-rig)**：25 パーツの RGBA 分解と依存なしの WebGL2 ビューアーを備えたツール。

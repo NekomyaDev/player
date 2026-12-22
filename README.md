@@ -142,6 +142,7 @@ Made something with it? Show us on [Discord](https://discord.gg/ac5qF36T2H) or [
 - **[Live2D-Parts-Splitter](https://github.com/sayaka-aiart/Live2D-Parts-Splitter)** — High-resolution Nano Banana 3 splitter exporting up to 70 layers as 2K–8K PSDs and `.l2dproj.zip` packs.
 - **[i-See-through](https://github.com/atemoyacode-sudo/i-See-through)** — Fast local CPU splitter (four compact ONNX models) exporting 24 See-through layers and depth maps without a GPU or API key.
 - **[live2d-from-image](https://github.com/shino369/live2d-from-image)** — Agent Skill and CLI pipeline for layer alignment, overlap QA, and building full `.moc3` / VTube Studio rigs via PSD2Live.
+- **[Live2D-AutoRig](https://github.com/InariNGT-Ofiicial/Live2D-AutoRig)** — Multimodal LLM-planned Nano Banana 3 layer splitting, 9-way head rigging, and two-stage hair physics exporting to PSD2Live / VTube Studio.
 - **[daisy-live2d-studio](https://github.com/mycyg/daisy-live2d-studio)** — 54-layer browser studio exporting structured part folders and project ZIPs.
 - **[nano-live2d-studio](https://github.com/Return7-T/nano-live2d-studio)** — 38-layer decomposition studio with transparent desktop pet and OBS source modes.
 - **[nano-banana-3-live2d-rig](https://github.com/fanhhh1103/nano-banana-3-live2d-rig)** — 25-part RGBA splitter paired with a zero-dependency WebGL2 viewer.
