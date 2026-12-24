@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.7.5
+
+On a LivLiv model, thin strokes are drawn whole in Safari and Firefox. Nothing to change when updating from 0.7.4.
+
+### Fixed
+
+- **Thin strokes with a gap in them, in Safari and Firefox** (LivLiv models): an eyebrow, a loose strand of hair or an outline
+  could lack a piece where nothing else was drawn. On 21 of the 23 featured characters some was missing. How a character
+  moves is as in 0.7.4. In Chrome the picture is too, but for a few pixels of such strokes that were lost there as well.
+
 ## 0.7.4
 
 On a LivLiv model, quicker switches between expressions, and a smile held part of the way shows one pair of eyes. A

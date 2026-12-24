@@ -32,7 +32,7 @@ import { ToggleStore, type ToggleInfo } from './toggles'
 import { closedLashLine, lidCurveFits, nasalRoom, type Nasal } from './eyes'
 import { fetchImage, loadBlob, loadImage, loadPack, locate, packUrl, type LayerImages } from './load'
 import { defaultRig, fringeScale, hairRestOf, type BrowLine, type ChainDef, type KeyformFile, type LayerDef, type ModelDef, type Rig } from './model'
-import { SWAY, alphaGrid, bodyCoverOf, coverAt, fieldAt, hairHangOf, hangsAt, stepSway, swayState, swayWeight, type Field, type Hang, type SwayState } from './sway'
+import { SWAY, bodyCoverOf, cellsOf, coverAt, fieldAt, hairHangOf, hangsAt, stepSway, swayState, swayWeight, type Field, type Hang, type SwayState } from './sway'
 
 /** parts.ts, the soft parts (rig.parts: reading them, their motion, the touch reaction), is a chunk of its own. The load
  *  of a model that has any fetches it before the model goes in (loadModel), so every frame of such a model has it; a page
@@ -931,7 +931,7 @@ export class Puppet {
     const cell = latticeOf(this.model)
     const gx0 = Math.floor(L.x / cell), gy0 = Math.floor(L.y / cell)
     const cols = Math.ceil((L.x + L.w) / cell) - gx0, rows = Math.ceil((L.y + L.h) / cell) - gy0
-    const occ = alphaGrid([img, ...frames], cols, rows, (L.x - gx0 * cell) / cell, (L.y - gy0 * cell) / cell, L.w / cell, L.h / cell)
+    const occ = cellsOf([img, ...frames], L, cell, gx0, gy0, cols, rows)
     const vid = new Int32Array((cols + 1) * (rows + 1)).fill(-1)
     const pos: number[] = [], uv: number[] = [], idx: number[] = []
     const vert = (c: number, r: number) => {

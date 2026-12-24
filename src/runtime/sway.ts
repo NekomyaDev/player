@@ -154,7 +154,7 @@ export function bodyCoverOf(img: HTMLImageElement, L: LayerDef, canvas: [number,
   }
 }
 
-/** Puppet.hairHang: the hair layers' cells (alphaGrid's, as their meshes have them) joined on the lattice, and which hang from the head.
+/** Puppet.hairHang: the hair layers' cells (alphaGrid's: which scraps hang was tuned on them) joined on the lattice, and which hang from the head.
  *  None (all of the hair swings) where a texture cannot be read */
 export function hairHangOf(model: ModelDef, imgs: LayerImages[], fw: number): Hang | undefined {
   const cell = latticeOf(model)
@@ -214,6 +214,42 @@ export function alphaGrid(imgs: HTMLImageElement[], cols: number, rows: number, 
   const d = g.getImageData(0, 0, cols, rows).data
   const occ = new Uint8Array(cols * rows)
   for (let i = 0; i < cols * rows; i++) occ[i] = d[4 * i + 3] > 0 ? 1 : 0
+  return spread(occ, cols, rows)
+}
+
+/** which cells of a layer's lattice hold any of its images, and the cells next to them: what its mesh has to cover. The
+ *  images are halved step by step, each step a plain average of four pixels in every browser. Scaled to the lattice at
+ *  once (alphaGrid), Firefox and Safari look at a few pixels of each cell only, and a cell that held just a thin stroke came
+ *  out empty: a brow or a strand was drawn with a gap in it there */
+export function cellsOf(imgs: HTMLImageElement[], L: { x: number; y: number; w: number; h: number }, cell: number, gx0: number, gy0: number, cols: number, rows: number) {
+  const occ = new Uint8Array(cols * rows)
+  let steps = 0
+  while (cell / 2 ** (steps + 1) >= 3) steps++
+  const canvases = [0, 1].map(() => document.createElement('canvas'))
+  for (const img of imgs) {
+    let from: CanvasImageSource = img, w = L.w, h = L.h, last = canvases[0]
+    for (let i = 0; i < Math.max(1, steps); i++) {
+      const to = canvases[i % 2], k = steps ? 2 : 1, sw = i ? Math.ceil(w) : (img.naturalWidth || L.w), sh = i ? Math.ceil(h) : (img.naturalHeight || L.h)
+      const nw = (i ? Math.ceil(w) : L.w) / k, nh = (i ? Math.ceil(h) : L.h) / k
+      to.width = Math.ceil(nw); to.height = Math.ceil(nh)  // (this clears it)
+      const g = to.getContext('2d', { willReadFrequently: true })!
+      g.drawImage(from, 0, 0, sw, sh, 0, 0, nw, nh)
+      from = last = to; w = nw; h = nh
+    }
+    const pw = last.width, ph = last.height, d = last.getContext('2d')!.getImageData(0, 0, pw, ph).data, s = 2 ** steps
+    for (let y = 0; y < ph; y++) for (let x = 0; x < pw; x++) {
+      if (!d[4 * (y * pw + x) + 3]) continue
+      // every cell this pixel reaches into
+      const c0 = Math.floor((L.x + x * s) / cell) - gx0, c1 = Math.floor((L.x + (x + 1) * s - 1e-6) / cell) - gx0
+      const r0 = Math.floor((L.y + y * s) / cell) - gy0, r1 = Math.floor((L.y + (y + 1) * s - 1e-6) / cell) - gy0
+      for (let r = Math.max(0, r0); r <= Math.min(rows - 1, r1); r++) for (let c = Math.max(0, c0); c <= Math.min(cols - 1, c1); c++) occ[r * cols + c] = 1
+    }
+  }
+  return spread(occ, cols, rows)
+}
+
+/** the marked cells, and the eight round each */
+function spread(occ: Uint8Array, cols: number, rows: number) {
   const out = occ.slice()
   for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
     if (occ[r * cols + q]) continue
